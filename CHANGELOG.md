@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6
 
 - `fix`: The extension no longer fails to load on Mopidy < 4:
   `mopidy.types` (`UriScheme`, `Uri`) only exists in Mopidy >= 4, so the
