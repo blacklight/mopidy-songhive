@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `fix`: The extension no longer fails to load on Mopidy < 4:
+  `mopidy.types` (`UriScheme`, `Uri`) only exists in Mopidy >= 4, so the
+  backend crashed during setup despite the declared Mopidy >= 3.4
+  compatibility; the URI helpers now fall back to plain strings when
+  the module is unavailable.
+  ([`6e63ac8`](https://git.platypush.tech/blacklight/mopidy-songhive/commit/6e63ac869ae649b449ceb73d54cd1eb95583bdb2)).
+
 ## 0.1.5
 
 - `feat`: Playlists gained a `playlist_format` setting that formats

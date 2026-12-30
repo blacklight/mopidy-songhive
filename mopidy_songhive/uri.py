@@ -33,7 +33,11 @@ resolved through the instance's ``/api/v1/remote/lookup`` endpoint.
 
 from urllib.parse import quote, unquote
 
-from mopidy.types import Uri
+try:
+    from mopidy.types import Uri
+except ImportError:
+    # Mopidy < 4.0 has no mopidy.types; a plain string works there.
+    Uri = str
 
 SCHEME = "songhive"
 ROOT = f"{SCHEME}:"

@@ -2,7 +2,12 @@ import logging
 
 import pykka
 from mopidy import backend
-from mopidy.types import UriScheme
+
+try:
+    from mopidy.types import UriScheme
+except ImportError:
+    # Mopidy < 4.0 has no mopidy.types; a plain string works there.
+    UriScheme = str
 
 from mopidy_songhive.library import SonghiveLibraryProvider
 from mopidy_songhive.playback import SonghivePlaybackProvider
